@@ -56,3 +56,12 @@ I'm Arun, a developer from West Bengal, India, interested in building intelligen
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:071426,100:00C9FF&height=100&section=footer" alt="" />
 
 </div>
+
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:071426,50:164E63,100:00C9FF&height=100&text=BUILD%20%2F%20EXPERIMENT%20%2F%20INNOVATE&fontSize=24&fontColor=ffffff&animation=twinkling" alt="Animated innovation banner" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2500&pause=500&color=00C9FF&center=true&vCenter=true&width=650&lines=Initializing+AI+systems...;Exploring+new+architectures...;Building+intelligent+software..." alt="Animated AI terminal" />
+
+</div>
