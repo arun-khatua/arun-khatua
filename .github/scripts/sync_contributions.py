@@ -1,4 +1,4 @@
-"""Sync external open-source PRs into README.md and an animated SVG card."""
+"""Sync GitHub profile README sections (About, Open Source Contributions, Featured Projects, Technologies) and animated SVG."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import html
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,8 +16,23 @@ ROOT = Path(__file__).resolve().parents[2]
 README_PATH = ROOT / "README.md"
 SVG_PATH = ROOT / "assets" / "oss-contributions.svg"
 
-START_MARKER = "<!-- OSS_CONTRIBUTIONS:START -->"
-END_MARKER = "<!-- OSS_CONTRIBUTIONS:END -->"
+# Low-level / placeholder / scratch repos excluded from Featured Public Projects.
+EXCLUDED_REPOS = {
+    USERNAME.lower(),
+    "shdfh",
+    "arun",
+    "arunkhatua",
+    "realjokerworld",
+    "ad-industry",
+    "ad.industry",
+}
+
+PINNED_FALLBACK_DESCRIPTIONS = {
+    "AGI-MCP": "Linux desktop MCP server with local approvals, tool dashboard, and live command output",
+    "AI-project-analyzer-engine": "AI-powered project analysis engine and code inspection tooling",
+    "java-IDE": "Desktop Java IDE and developer tooling",
+    "IDE": "Custom Java IDE workspace and editor tooling",
+}
 
 
 def _gh_get(url: str, token: str) -> Any:
@@ -40,8 +54,27 @@ def _fmt_stars(stars: int) -> str:
     return str(stars)
 
 
+def _replace_block(text: str, marker: str, body: str) -> str:
+    start = f"<!-- {marker}:START -->"
+    end = f"<!-- {marker}:END -->"
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+    replacement = f"{start}\n\n{body.strip()}\n\n{end}"
+    if not pattern.search(text):
+        raise RuntimeError(f"Missing marker pair {start} ... {end} in README.md")
+    return pattern.sub(lambda _m: replacement, text)
+
+
+def fetch_profile_and_repos(username: str, token: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    user = _gh_get(f"https://api.github.com/users/{username}", token)
+    repos = _gh_get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated", token)
+    return user, repos
+
+
 def fetch_contributions(username: str, token: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    url = f"https://api.github.com/search/issues?q=author:{username}+is:pr+-user:{username}&sort=updated&order=desc&per_page=50"
+    url = (
+        f"https://api.github.com/search/issues?"
+        f"q=author:{username}+is:pr+-user:{username}&sort=updated&order=desc&per_page=50"
+    )
     data = _gh_get(url, token)
     items = data.get("items", [])
 
@@ -60,8 +93,7 @@ def fetch_contributions(username: str, token: str) -> tuple[list[dict[str, Any]]
                 repo_stars[repo_name] = 0
 
         pr_info = item.get("pull_request") or {}
-        merged_at = pr_info.get("merged_at")
-        if merged_at:
+        if pr_info.get("merged_at"):
             status = "merged"
         elif item.get("state") == "open":
             status = "open"
@@ -81,6 +113,145 @@ def fetch_contributions(username: str, token: str) -> tuple[list[dict[str, Any]]
         )
 
     return prs, repo_stars
+
+
+def render_about_block(
+    user: dict[str, Any],
+    prs: list[dict[str, Any]],
+    repo_stars: dict[str, int],
+) -> str:
+    location = (user.get("location") or "West Bengal, India").strip()
+    public_repos = int(user.get("public_repos") or 0)
+    merged_count = sum(1 for p in prs if p["status"] == "merged")
+    open_count = sum(1 for p in prs if p["status"] == "open")
+
+    return "\n".join(
+        [
+            f"I'm **Arun Khatua** from **{location}**, building AI agents, LLM tooling, Linux desktop automation, and developer IDEs.",
+            "",
+            "- **AI & LLM Systems**: Contributing to open-source LLM runtimes, RAG reranking, agent harnesses, and local inference tooling.",
+            "- **Desktop & MCP Tooling**: Building Linux desktop automation and Model Context Protocol (MCP) servers (`AGI-MCP`, PyQt6/X11 clients, and local voice/STT/TTS pipelines).",
+            "- **Developer Tools**: Designing custom IDE and static/AI code analysis engines in **Python** and **Java**.",
+            f"- **Live GitHub Snapshot**: `{public_repos}` public repositories · `{len(repo_stars)}` external OSS repos contributed · `{merged_count}` merged & `{open_count}` open PRs.",
+        ]
+    )
+
+
+def render_contributions_block(prs: list[dict[str, Any]], repo_stars: dict[str, int], synced_at: str) -> str:
+    merged_count = sum(1 for p in prs if p["status"] == "merged")
+    open_count = sum(1 for p in prs if p["status"] == "open")
+    lines = [
+        '<div align="center">',
+        "",
+        '<img src="./assets/oss-contributions.svg" alt="Animated Open Source Contributions" />',
+        "",
+        f"![Repos](https://img.shields.io/badge/Repositories-{len(repo_stars)}-00C9FF?style=for-the-badge&logo=github) "
+        f"![Merged](https://img.shields.io/badge/Merged_PRs-{merged_count}-8957E5?style=for-the-badge&logo=git) "
+        f"![Open](https://img.shields.io/badge/Open_PRs-{open_count}-238636?style=for-the-badge&logo=github)",
+        "",
+        "</div>",
+        "",
+        "| Repository | Stars | Pull Request | Status | Updated |",
+        "| --- | :---: | --- | :---: | :---: |",
+    ]
+    if not prs:
+        lines.append("| — | — | No external pull requests yet | — | — |")
+    else:
+        for pr in prs:
+            repo = pr["repo"]
+            stars = f"★ {_fmt_stars(pr['stars'])}"
+            title = pr["title"].replace("|", "\\|")
+            pr_link = f"[#{pr['number']} {title}]({pr['url']})"
+            if pr["status"] == "merged":
+                badge = "![Merged](https://img.shields.io/badge/Merged-8957E5?style=flat-square)"
+            elif pr["status"] == "open":
+                badge = "![Open](https://img.shields.io/badge/Open-238636?style=flat-square)"
+            else:
+                badge = "![Closed](https://img.shields.io/badge/Closed-6E7681?style=flat-square)"
+            lines.append(
+                f"| [{repo}](https://github.com/{repo}) | {stars} | {pr_link} | {badge} | {pr['updated_at']} |"
+            )
+
+    lines.extend(["", f"<sub>Auto-synced · Last updated: {synced_at} UTC</sub>"])
+    return "\n".join(lines)
+
+
+def render_featured_projects_block(repos: list[dict[str, Any]]) -> str:
+    featured: list[dict[str, Any]] = []
+    for repo in repos:
+        if repo.get("fork"):
+            continue
+        name = repo.get("name") or ""
+        if name.lower() in EXCLUDED_REPOS:
+            continue
+        desc = (repo.get("description") or "").strip() or PINNED_FALLBACK_DESCRIPTIONS.get(name, "")
+        stars = int(repo.get("stargazers_count") or 0)
+        topics = repo.get("topics") or []
+        if not desc and stars == 0 and not topics:
+            continue
+        featured.append(
+            {
+                "name": name,
+                "url": repo.get("html_url") or f"https://github.com/{USERNAME}/{name}",
+                "desc": desc or "Software engineering project",
+                "lang": repo.get("language") or "—",
+                "stars": stars,
+                "topics": topics,
+                "updated": (repo.get("updated_at") or "")[:10],
+            }
+        )
+
+    featured.sort(key=lambda r: (r["stars"], len(r["topics"]), r["updated"]), reverse=True)
+    lines = [
+        "| Project | Focus | Language | Stars |",
+        "| --- | --- | :---: | :---: |",
+    ]
+    for r in featured[:6]:
+        desc = r["desc"].replace("|", "\\|")
+        lines.append(f"| [{r['name']}]({r['url']}) | {desc} | {r['lang']} | ★ {r['stars']} |")
+    return "\n".join(lines)
+
+
+def render_technologies_block(repos: list[dict[str, Any]]) -> str:
+    # Core stack derived from active repositories & AI/Linux desktop contributions
+    base_icons = [
+        "python",
+        "java",
+        "ts",
+        "js",
+        "cpp",
+        "bash",
+        "qt",
+        "django",
+        "react",
+        "linux",
+        "git",
+        "github",
+        "vscode",
+        "pytorch",
+    ]
+    lang_map = {"python": "python", "java": "java", "typescript": "ts", "javascript": "js", "c++": "cpp"}
+    seen = set(base_icons)
+    for r in repos:
+        lang = (r.get("language") or "").lower()
+        mapped = lang_map.get(lang)
+        if mapped and mapped not in seen:
+            base_icons.append(mapped)
+            seen.add(mapped)
+    icons = ",".join(base_icons[:14])
+    return "\n".join(
+        [
+            '<div align="center">',
+            "",
+            f'<img src="https://skillicons.dev/icons?i={icons}&perline=7" alt="Technologies and tools" />',
+            "",
+            "</div>",
+            "",
+            "- **Languages**: Python, Java, TypeScript, JavaScript, C++, Bash",
+            "- **AI & Agents**: PyTorch, LangChain, ONNX Runtime, Local LLMs (`llama.cpp`, `Unsloth`), MCP",
+            "- **Desktop & Web**: PyQt6 / X11, Django REST, React, Linux / PipeWire",
+        ]
+    )
 
 
 def render_svg(prs: list[dict[str, Any]], repo_stars: dict[str, int], synced_at: str) -> str:
@@ -178,56 +349,9 @@ def render_svg(prs: list[dict[str, Any]], repo_stars: dict[str, int], synced_at:
 """
 
 
-def render_markdown_block(prs: list[dict[str, Any]], repo_stars: dict[str, int], synced_at: str) -> str:
-    merged_count = sum(1 for p in prs if p["status"] == "merged")
-    open_count = sum(1 for p in prs if p["status"] == "open")
-    lines = [
-        START_MARKER,
-        "",
-        '<div align="center">',
-        "",
-        '<img src="./assets/oss-contributions.svg" alt="Animated Open Source Contributions" />',
-        "",
-        f"![Repos](https://img.shields.io/badge/Repositories-{len(repo_stars)}-00C9FF?style=for-the-badge&logo=github) "
-        f"![Merged](https://img.shields.io/badge/Merged_PRs-{merged_count}-8957E5?style=for-the-badge&logo=git) "
-        f"![Open](https://img.shields.io/badge/Open_PRs-{open_count}-238636?style=for-the-badge&logo=github)",
-        "",
-        "</div>",
-        "",
-        "| Repository | Stars | Pull Request | Status | Updated |",
-        "| --- | :---: | --- | :---: | :---: |",
-    ]
-    if not prs:
-        lines.append("| — | — | No external pull requests yet | — | — |")
-    else:
-        for pr in prs:
-            repo = pr["repo"]
-            stars = f"★ {_fmt_stars(pr['stars'])}"
-            title = pr["title"].replace("|", "\\|")
-            pr_link = f"[#{pr['number']} {title}]({pr['url']})"
-            if pr["status"] == "merged":
-                badge = "![Merged](https://img.shields.io/badge/Merged-8957E5?style=flat-square)"
-            elif pr["status"] == "open":
-                badge = "![Open](https://img.shields.io/badge/Open-238636?style=flat-square)"
-            else:
-                badge = "![Closed](https://img.shields.io/badge/Closed-6E7681?style=flat-square)"
-            lines.append(
-                f"| [{repo}](https://github.com/{repo}) | {stars} | {pr_link} | {badge} | {pr['updated_at']} |"
-            )
-
-    lines.extend(
-        [
-            "",
-            f"<sub>Auto-synced via GitHub Actions · Last updated: {synced_at} UTC</sub>",
-            "",
-            END_MARKER,
-        ]
-    )
-    return "\n".join(lines)
-
-
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    user, repos = fetch_profile_and_repos(USERNAME, token)
     prs, repo_stars = fetch_contributions(USERNAME, token)
     synced_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
 
@@ -235,13 +359,12 @@ def main() -> None:
     SVG_PATH.write_text(render_svg(prs, repo_stars, synced_at), encoding="utf-8")
 
     readme = README_PATH.read_text(encoding="utf-8")
-    block = render_markdown_block(prs, repo_stars, synced_at)
-    pattern = re.compile(re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER), re.DOTALL)
-    if not pattern.search(readme):
-        raise RuntimeError(f"Could not find {START_MARKER} ... {END_MARKER} in README.md")
-    updated = pattern.sub(lambda _m: block, readme)
-    README_PATH.write_text(updated, encoding="utf-8")
-    print(f"Synced {len(prs)} PRs across {len(repo_stars)} repositories.")
+    readme = _replace_block(readme, "ABOUT_ME", render_about_block(user, prs, repo_stars))
+    readme = _replace_block(readme, "OSS_CONTRIBUTIONS", render_contributions_block(prs, repo_stars, synced_at))
+    readme = _replace_block(readme, "FEATURED_PROJECTS", render_featured_projects_block(repos))
+    readme = _replace_block(readme, "TECHNOLOGIES", render_technologies_block(repos))
+    README_PATH.write_text(readme, encoding="utf-8")
+    print(f"Synced profile: {len(prs)} PRs across {len(repo_stars)} repos, {len(repos)} total public repos.")
 
 
 if __name__ == "__main__":

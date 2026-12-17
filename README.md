@@ -2,11 +2,24 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:071426,100:00C9FF&height=220&section=header&text=Arun%20Khatua&fontSize=52&fontColor=ffffff&animation=fadeIn" alt="Arun Khatua" />
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00C9FF&center=true&vCenter=true&width=650&lines=AI+%26+Software+Developer;Exploring+LLM+Systems;Building+Developer+Tools;Learning+Through+Experimentation)](https://github.com/arun-khatua)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00C9FF&center=true&vCenter=true&width=650&lines=AI+%26+Software+Developer;Open+Source+AI+Contributor;Building+LLM+Agents+%26+MCP+Tools;Linux+Desktop+%26+Developer+Tooling)](https://github.com/arun-khatua)
 
-**AI systems · Developer tooling · Software engineering**
+**AI systems · Open-source contributor · Developer & Linux tooling**
 
 </div>
+
+## About me
+
+<!-- ABOUT_ME:START -->
+
+I'm **Arun Khatua** from **Mednipur, west Bengal, india**, building AI agents, LLM tooling, Linux desktop automation, and developer IDEs.
+
+- **AI & LLM Systems**: Contributing to open-source LLM runtimes, RAG reranking, agent harnesses, and local inference tooling.
+- **Desktop & MCP Tooling**: Building Linux desktop automation and Model Context Protocol (MCP) servers (`AGI-MCP`, PyQt6/X11 clients, and local voice/STT/TTS pipelines).
+- **Developer Tools**: Designing custom IDE and static/AI code analysis engines in **Python** and **Java**.
+- **Live GitHub Snapshot**: `37` public repositories · `22` external OSS repos contributed · `1` merged & `22` open PRs.
+
+<!-- ABOUT_ME:END -->
 
 ## Open Source Contributions
 
@@ -44,36 +57,40 @@
 | [alex-shpak/hugo-book](https://github.com/alex-shpak/hugo-book) | ★ 4.1k | [#849 fix: wait for the search index before running a query](https://github.com/alex-shpak/hugo-book/pull/849) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
 | [cotes2020/jekyll-theme-chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) | ★ 10.4k | [#2817 fix: clear the query when canceling mobile search](https://github.com/cotes2020/jekyll-theme-chirpy/pull/2817) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
 | [emilkowalski/sonner](https://github.com/emilkowalski/sonner) | ★ 13.5k | [#819 fix: prevent toast buttons from submitting enclosing forms](https://github.com/emilkowalski/sonner/pull/819) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
-| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | ★ 23.4k | [#1762 feat(linux): add PyQt6 X11 desktop client with frosted UI & TTS (ref #63)](https://github.com/walidboulanouar/freefall/pull/1762) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | ★ 23.5k | [#1762 feat(linux): add PyQt6 X11 desktop client with frosted UI & TTS (ref #63)](https://github.com/walidboulanouar/freefall/pull/1762) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
 
-<sub>Auto-synced via GitHub Actions · Last updated: 2026-12-17 13:46 UTC</sub>
+<sub>Auto-synced · Last updated: 2026-12-17 14:00 UTC</sub>
 
 <!-- OSS_CONTRIBUTIONS:END -->
 
-## About me
-
-I'm Arun, a developer from West Bengal, India, interested in building intelligent software, AI-powered developer tools and experimental computing systems.
-
-- Exploring AI agents, LLM infrastructure and automation.
-- Building IDEs, project analysis tools and web applications.
-- Interested in AI research, system architecture and open-source collaboration.
-
 ## Featured public projects
 
-| Project | Focus | Language |
-| --- | --- | --- |
-| [AI-project-analyzer-engine](https://github.com/arun-khatua/AI-project-analyzer-engine) | AI project analysis tooling | Java |
-| [java-IDE](https://github.com/arun-khatua/java-IDE) | Developer tooling | Java |
-| [AD.Industry](https://github.com/arun-khatua/AD.Industry) | Web development | Astro |
-| [AD-Industry](https://github.com/arun-khatua/AD-Industry) | Web project | HTML |
+<!-- FEATURED_PROJECTS:START -->
+
+| Project | Focus | Language | Stars |
+| --- | --- | :---: | :---: |
+| [AI-project-analyzer-engine](https://github.com/arun-khatua/AI-project-analyzer-engine) | AI-project-analyzer-engine | Java | ★ 1 |
+| [AGI-MCP](https://github.com/arun-khatua/AGI-MCP) | A Linux desktop MCP server with local approvals, a tool dashboard and live command output. | Python | ★ 0 |
+| [IDE](https://github.com/arun-khatua/IDE) | this is an IDE | Java | ★ 0 |
+| [java-IDE](https://github.com/arun-khatua/java-IDE) | Desktop Java IDE and developer tooling | Java | ★ 0 |
+
+<!-- FEATURED_PROJECTS:END -->
 
 ## Technologies
 
+<!-- TECHNOLOGIES:START -->
+
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=java,python,go,cpp,html,css,js,astro,linux,git,github,vscode&perline=6" alt="Technology interests and tools" />
+<img src="https://skillicons.dev/icons?i=python,java,ts,js,cpp,bash,qt,django,react,linux,git,github,vscode,pytorch&perline=7" alt="Technologies and tools" />
 
 </div>
+
+- **Languages**: Python, Java, TypeScript, JavaScript, C++, Bash
+- **AI & Agents**: PyTorch, LangChain, ONNX Runtime, Local LLMs (`llama.cpp`, `Unsloth`), MCP
+- **Desktop & Web**: PyQt6 / X11, Django REST, React, Linux / PipeWire
+
+<!-- TECHNOLOGIES:END -->
 
 ## GitHub activity
 
@@ -97,13 +114,8 @@ I'm Arun, a developer from West Bengal, India, interested in building intelligen
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:071426,100:00C9FF&height=100&section=footer" alt="" />
 
-</div>
-
-
-<div align="center">
-
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:071426,50:164E63,100:00C9FF&height=100&text=BUILD%20%2F%20EXPERIMENT%20%2F%20INNOVATE&fontSize=24&fontColor=ffffff&animation=twinkling" alt="Animated innovation banner" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2500&pause=500&color=00C9FF&center=true&vCenter=true&width=650&lines=Initializing+AI+systems...;Exploring+new+architectures...;Building+intelligent+software..." alt="Animated AI terminal" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2500&pause=500&color=00C9FF&center=true&vCenter=true&width=650&lines=Initializing+AI+systems...;Syncing+open-source+contributions...;Building+intelligent+software..." alt="Animated AI terminal" />
 
 </div>
