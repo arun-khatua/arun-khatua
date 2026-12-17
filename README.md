@@ -107,6 +107,7 @@ I'm **Arun Khatua** from **Mednipur, west Bengal, india**, building AI agents, L
 ## Connect
 
 [![GitHub](https://img.shields.io/badge/GitHub-arun--khatua-181717?style=for-the-badge&logo=github)](https://github.com/arun-khatua)
+[![Email](https://img.shields.io/badge/Email-khatua462%40gmail.com-00C9FF?style=for-the-badge&logo=gmail&logoColor=white)](mailto:khatua462@gmail.com)
 
 <div align="center">
 
