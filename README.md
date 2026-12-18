@@ -17,7 +17,7 @@ I'm **Arun Khatua** from **Mednipur, west Bengal, india**, building AI agents, L
 - **AI & LLM Systems**: Contributing to open-source LLM runtimes, RAG reranking, agent harnesses, and local inference tooling.
 - **Desktop & MCP Tooling**: Building Linux desktop automation and Model Context Protocol (MCP) servers (`AGI-MCP`, PyQt6/X11 clients, and local voice/STT/TTS pipelines).
 - **Developer Tools**: Designing custom IDE and static/AI code analysis engines in **Python** and **Java**.
-- **Live GitHub Snapshot**: `94` public repositories · `50` external OSS repos contributed · `3` merged & `41` open PRs.
+- **Live GitHub Snapshot**: `94` public repositories · `79` external OSS repos contributed · `4` merged & `70` open PRs.
 
 <!-- ABOUT_ME:END -->
 
@@ -29,7 +29,7 @@ I'm **Arun Khatua** from **Mednipur, west Bengal, india**, building AI agents, L
 
 <img src="./assets/oss-contributions.svg" alt="Animated Open Source Contributions" />
 
-![Repos](https://img.shields.io/badge/Repositories-50-00C9FF?style=for-the-badge&logo=github) ![Merged](https://img.shields.io/badge/Merged_PRs-3-8957E5?style=for-the-badge&logo=git) ![Open](https://img.shields.io/badge/Open_PRs-41-238636?style=for-the-badge&logo=github)
+![Repos](https://img.shields.io/badge/Repositories-79-00C9FF?style=for-the-badge&logo=github) ![Merged](https://img.shields.io/badge/Merged_PRs-4-8957E5?style=for-the-badge&logo=git) ![Open](https://img.shields.io/badge/Open_PRs-70-238636?style=for-the-badge&logo=github)
 
 </div>
 
@@ -85,8 +85,38 @@ I'm **Arun Khatua** from **Mednipur, west Bengal, india**, building AI agents, L
 | [huggingface/peft](https://github.com/huggingface/peft) | ★ 22.0k | [#4358 fix(ia3): cast merged weights to target dtype before safe_merge check](https://github.com/huggingface/peft/pull/4358) | ![Closed](https://img.shields.io/badge/Closed-6E7681?style=flat-square) | 2026-12-18 |
 | [huggingface/trl](https://github.com/huggingface/trl) | ★ 20.0k | [#9112 fix(data_utils): convert tensor outputs in _tokenize to Python lists](https://github.com/huggingface/trl/pull/9112) | ![Closed](https://img.shields.io/badge/Closed-6E7681?style=flat-square) | 2026-12-18 |
 | [microsoft/markitdown](https://github.com/microsoft/markitdown) | ★ 202.6k | [#3079 fix(epub): resolve chapter paths without query strings or fragments](https://github.com/microsoft/markitdown/pull/3079) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | ★ 396.4k | [#225982 fix: avoid reading fractional active model sizes as total parameters](https://github.com/openclaw/openclaw/pull/225982) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [unslothai/unsloth](https://github.com/unslothai/unsloth) | ★ 84.6k | [#24174 fix(studio): ignore URL queries and fragments when identifying image columns](https://github.com/unslothai/unsloth/pull/24174) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory) | ★ 76.6k | [#11139 fix(data): prevent placeholder re-substitution in StringFormatter.apply](https://github.com/hiyouga/LlamaFactory/pull/11139) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [pfnet/pfrl](https://github.com/pfnet/pfrl) | ★ 1.3k | [#208 fix(replay_buffer): convert action list via np.asarray before torch.as_tensor (fixes #189)](https://github.com/pfnet/pfrl/pull/208) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [sony/flutter-embedded-linux](https://github.com/sony/flutter-embedded-linux) | ★ 1.4k | [#453 fix(wayland): clear dangling cursor pointer on disconnect and guard UpdateFlutterCursor (fixes #436)](https://github.com/sony/flutter-embedded-linux/pull/453) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [SakanaAI/evolutionary-model-merge](https://github.com/SakanaAI/evolutionary-model-merge) | ★ 1.4k | [#14 fix(security): disable implicit trust_remote_code in video_blip (fixes #13)](https://github.com/SakanaAI/evolutionary-model-merge/pull/14) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [SakanaAI/continuous-thought-machines](https://github.com/SakanaAI/continuous-thought-machines) | ★ 2.1k | [#53 fix(utils): fix device mismatch, unit-dim division by zero, and clamp_lims check](https://github.com/SakanaAI/continuous-thought-machines/pull/53) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [sony/gobreaker](https://github.com/sony/gobreaker) | ★ 3.7k | [#132 test: use Counts() accessor to fix data race under -race](https://github.com/sony/gobreaker/pull/132) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [sony/sonyflake](https://github.com/sony/sonyflake) | ★ 4.4k | [#87 feat(v2): add NextIDContext to bound sleep on clock drift or overflow](https://github.com/sony/sonyflake/pull/87) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [SakanaAI/AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) | ★ 7.6k | [#142 fix(llm,vlm): handle nested JSON objects and None responses in extract_json_between_markers](https://github.com/SakanaAI/AI-Scientist-v2/pull/142) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [meta-llama/llama](https://github.com/meta-llama/llama) | ★ 59.7k | [#1487 fix(generation): infer device from model parameters and align full-prompt logprobs](https://github.com/meta-llama/llama/pull/1487) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [SakanaAI/AI-Scientist](https://github.com/SakanaAI/AI-Scientist) | ★ 15.2k | [#259 fix(llm): handle nested JSON objects and None responses in extract_json_between_markers](https://github.com/SakanaAI/AI-Scientist/pull/259) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [microsoft/VibeVoice](https://github.com/microsoft/VibeVoice) | ★ 57.9k | [#473 fix(asr): warn on stereo phase cancellation before mono downmix](https://github.com/microsoft/VibeVoice/pull/473) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [jingyaogong/minimind](https://github.com/jingyaogong/minimind) | ★ 77.4k | [#1012 fix: avoid repeating the system prompt in web demo history](https://github.com/jingyaogong/minimind/pull/1012) | ![Merged](https://img.shields.io/badge/Merged-8957E5?style=flat-square) | 2026-12-17 |
+| [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) | ★ 74.6k | [#862 fix: skip unreadable manifests when looking up previews](https://github.com/HKUDS/CLI-Anything/pull/862) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [jus-a-dev/rag-retrieval-reranker-explorer](https://github.com/jus-a-dev/rag-retrieval-reranker-explorer) | ★ 0 | [#6 feat(rerank): support groq, openai, and anthropic providers (closes #5)](https://github.com/jus-a-dev/rag-retrieval-reranker-explorer/pull/6) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | ★ 105.0k | [#1832 fix(inference): avoid writing empty shards when no checkpoints are found](https://github.com/deepseek-ai/DeepSeek-V3/pull/1832) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | ★ 102.5k | [#664 fix: stop preparation when the pinned validation shard fails to download](https://github.com/karpathy/autoresearch/pull/664) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [ollama/ollama](https://github.com/ollama/ollama) | ★ 190.6k | [#20616 app/format: preserve Unicode word boundaries in KebabCase](https://github.com/ollama/ollama/pull/20616) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [openai/openai-cookbook](https://github.com/openai/openai-cookbook) | ★ 78.4k | [#3482 fix: distinguish null from text in realtime tool argument grading](https://github.com/openai/openai-cookbook/pull/3482) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | ★ 56.5k | [#1044 fix: skip broken transcript links during memory distillation](https://github.com/anthropics/claude-cookbooks/pull/1044) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm) | ★ 1.9k | [#201 fix(serve): default --threads to physical cores (fixes #198)](https://github.com/opensetlabs/openset-llm/pull/201) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [MemPalace/mempalace](https://github.com/MemPalace/mempalace) | ★ 61.0k | [#3188 fix: reject conflicting timezone suffixes in memory date filters](https://github.com/MemPalace/mempalace/pull/3188) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [anthropics/skills](https://github.com/anthropics/skills) | ★ 209.3k | [#2404 fix(skill-creator): ignore backup directories when aggregating benchmark runs](https://github.com/anthropics/skills/pull/2404) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [jothepro/doxygen-awesome-css](https://github.com/jothepro/doxygen-awesome-css) | ★ 1.4k | [#221 fix: support keyboard activation of the dark mode toggle](https://github.com/jothepro/doxygen-awesome-css/pull/221) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [alex-shpak/hugo-book](https://github.com/alex-shpak/hugo-book) | ★ 4.1k | [#850 fix: copy code through the clipboard event on HTTP sites](https://github.com/alex-shpak/hugo-book/pull/850) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [alex-shpak/hugo-book](https://github.com/alex-shpak/hugo-book) | ★ 4.1k | [#849 fix: wait for the search index before running a query](https://github.com/alex-shpak/hugo-book/pull/849) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [cotes2020/jekyll-theme-chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) | ★ 10.4k | [#2817 fix: clear the query when canceling mobile search](https://github.com/cotes2020/jekyll-theme-chirpy/pull/2817) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [emilkowalski/sonner](https://github.com/emilkowalski/sonner) | ★ 13.5k | [#819 fix: prevent toast buttons from submitting enclosing forms](https://github.com/emilkowalski/sonner/pull/819) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
+| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | ★ 29.4k | [#1762 feat(linux): add PyQt6 X11 desktop client with frosted UI & TTS (ref #63)](https://github.com/walidboulanouar/freefall/pull/1762) | ![Open](https://img.shields.io/badge/Open-238636?style=flat-square) | 2026-12-17 |
 
-<sub>Auto-synced · Last updated: 2026-12-18 15:49 UTC</sub>
+<sub>Auto-synced · Last updated: 2026-12-18 15:51 UTC</sub>
 
 <!-- OSS_CONTRIBUTIONS:END -->
 
