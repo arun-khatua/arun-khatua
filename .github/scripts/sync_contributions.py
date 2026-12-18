@@ -71,12 +71,19 @@ def fetch_profile_and_repos(username: str, token: str) -> tuple[dict[str, Any], 
 
 
 def fetch_contributions(username: str, token: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    url = (
-        f"https://api.github.com/search/issues?"
-        f"q=author:{username}+is:pr+-user:{username}&sort=updated&order=desc&per_page=50"
-    )
-    data = _gh_get(url, token)
-    items = data.get("items", [])
+    items: list[dict[str, Any]] = []
+    for page in range(1, 11):
+        url = (
+            f"https://api.github.com/search/issues?"
+            f"q=author:{username}+is:pr+-user:{username}&sort=updated&order=desc&per_page=100&page={page}"
+        )
+        data = _gh_get(url, token)
+        batch = data.get("items", [])
+        if not batch:
+            break
+        items.extend(batch)
+        if len(items) >= int(data.get("total_count", 0)) or len(batch) < 100:
+            break
 
     repo_stars: dict[str, int] = {}
     prs: list[dict[str, Any]] = []
